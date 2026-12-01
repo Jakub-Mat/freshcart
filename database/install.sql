@@ -1,0 +1,38 @@
+CREATE DATABASE IF NOT EXISTS freshcart
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE freshcart;
+
+DROP TABLE IF EXISTS products;
+DROP TABLE IF EXISTS users;
+
+CREATE TABLE users (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  name VARCHAR(100) NOT NULL,
+  role ENUM('consumer','supplier','admin') NOT NULL DEFAULT 'consumer',
+  is_approved TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE products (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  supplier_id INT UNSIGNED NOT NULL,
+  name VARCHAR(150) NOT NULL,
+  description TEXT NULL,
+  price DECIMAL(10,2) NOT NULL,
+  unit VARCHAR(20) NOT NULL DEFAULT 'ks',
+  image VARCHAR(255) NULL,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (supplier_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+INSERT INTO users (email, password_hash, name, role, is_approved) VALUES
+('dodavatel@freshcart.test', 'DOCASNE', 'Farma Novák', 'supplier', 1);
+
+INSERT INTO products (supplier_id, name, description, price, unit) VALUES
+(1, 'Mléko', 'Čerstvé polotučné mléko', 29.90, 'l'),
+(1, 'Voda', 'Pramenitá voda', 15.90, 'l'),
+(1, 'Soda Sprunk', 'Limonáda', 20.00, 'ks'),
+(1, 'Chleba', 'Kváskový chléb', 24.90, 'ks');
