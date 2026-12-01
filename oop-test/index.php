@@ -44,3 +44,12 @@ foreach ($model->getAll() as $row) {
        . "<td>" . number_format($row['price'], 2, ',', ' ') . " Kč / " . htmlspecialchars($row['unit']) . "</td></tr>";
 }
 echo "</table>";
+
+echo "<h4>Nejdražší položky:";
+echo "</h4>";
+echo "<ls>";
+
+foreach($model->getByMaxPrice(16) as $row){
+    echo "<li>" . htmlspecialchars($row["name"]) . " za: " . htmlspecialchars($row["price"]) . "</li>";
+}
+echo "</ls>";

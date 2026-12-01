@@ -24,4 +24,33 @@ class ProductModel
 
         return $row === false ? null : $row;
     }
+
+    // public function getByMaxPrice(float $max): array
+    // {
+    //     $stmt = Database::get()->query(
+    //         'SELECT id, name, price, unit FROM products'
+    //     );
+
+    //     $rows = [];
+    //     $index = 0;
+
+    //     foreach( $stmt->fetchAll() as $row ) {
+    //         if ( $row['price'] <= $max ) {
+    //           $rows[$index] = $row;
+    //           $index++;  
+    //         }
+    //     }
+
+    //     return $rows;
+    // }
+
+    public function getByMaxPrice(float $max): array
+    {
+        $stmt = Database::get()->prepare(
+            'SELECT id, name, price, unit FROM products
+         WHERE is_active = 1 AND price <= :max'
+        );
+        $stmt->execute(['max' => $max]);
+        return $stmt->fetchAll();
+    }
 }
