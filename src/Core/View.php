@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Core;
+
+class View
+{
+    public static function render(string $template, array $data=[]): void 
+    {
+        //data['products'] se v šabloně stane proměnnou products
+        extract($data, EXTR_SKIP);
+
+        //1)vykreslíme šablonu stránky do paměti
+        ob_start();
+        require __DIR__ . '/../../views/' . $template . '.php';
+        $content = ob_get_clean();
+
+        //2) vložíme ji do společného layoutu
+        require __DIR__ . '/../../views/layout.php'; 
+    }
+    
+}
