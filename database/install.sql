@@ -1,3 +1,5 @@
+SET NAMES utf8mb4;
+
 CREATE DATABASE IF NOT EXISTS freshcart
   CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE freshcart;
@@ -28,11 +30,15 @@ CREATE TABLE products (
   FOREIGN KEY (supplier_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
+-- hesla jsou dodavatel123, admin123 a konzument123
 INSERT INTO users (email, password_hash, name, role, is_approved) VALUES
-('dodavatel@freshcart.test', 'DOCASNE', 'Farma Novák', 'supplier', 1);
+('dodavatel@freshcart.test', '$2y$10$tduK6Vea1E.qo7kA5ORt7.HGRxpnHYb0QgxhC4FgjzR7tN78wHHc.', 'Farma Novák', 'supplier', 1),
+('admin@freshcart.test', '$2y$10$zq7aGUO1DXpM8Cdk4DCFc.0OmCsrMP4gY3uxl3CHwJMBBSTdCRCdm', 'Administrátor', 'admin', 1),
+('konzument@freshcart.test', '$2y$10$kLtTzAc8gTmGa3zW8jMIHel9uVWDtTZmdlSt8TTiLj77M6X0bFGB6', 'Jan Konzument', 'consumer', 1);
 
 INSERT INTO products (supplier_id, name, description, price, unit) VALUES
 (1, 'Mléko', 'Čerstvé polotučné mléko', 29.90, 'l'),
 (1, 'Voda', 'Pramenitá voda', 15.90, 'l'),
 (1, 'Soda Sprunk', 'Limonáda', 20.00, 'ks'),
 (1, 'Chleba', 'Kváskový chléb', 24.90, 'ks');
+

@@ -2,13 +2,17 @@
 
 namespace App\Core;
 
+use App\Controllers\AuthController;
 use App\Controllers\HomeController;
 
 class Router
 {
     // Povolené stránky: ?page=... => [třída controlleru, metoda]
     private array $routes = [
-        'home' => [HomeController::class, 'index']
+        'home' => [HomeController::class, 'index'],
+        'register' => [AuthController::class, 'register'],
+        'login'    => [AuthController::class, 'login'],
+        'logout'   => [AuthController::class, 'logout']
     ];
 
     public function dispatch(string $page): void
@@ -24,5 +28,12 @@ class Router
 
         $controller = new $class();
         $controller->$method();
+    }
+
+    // Přesměruje na jinou stránku a ukončí skript
+    public static function redirect(string $page): void
+    {
+        header("Location: index.php?page=" . urlencode($page));
+        exit;
     }
 }

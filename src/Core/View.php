@@ -9,6 +9,12 @@ class View
         //data['products'] se v šabloně stane proměnnou products
         extract($data, EXTR_SKIP);
 
+        //proměnné, které mají k dispozici všechny šablony
+        $currentUser = Auth::user();
+        $csrfToken = Csrf::token();
+        $flash = $_SESSION['flash'] ?? null;
+        unset($_SESSION['flash']);
+
         //1)vykreslíme šablonu stránky do paměti
         ob_start();
         require __DIR__ . '/../../views/' . $template . '.php';

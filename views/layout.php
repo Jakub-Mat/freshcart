@@ -10,8 +10,23 @@
         <h1>FreshCart</h1>
         <nav>
             <a href="index.php?page=home">Produkty</a>
+
+            <?php if ($currentUser): ?>
+                <span>Přihlášen: <?= htmlspecialchars($currentUser['name']) ?></span>
+                <form method="post" action="index.php?page=logout" style="display:inline">
+                    <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken) ?>">
+                    <button type="submit">Odhlásit</button>
+                </form>
+            <?php else: ?>
+                <a href="index.php?page=login">Přihlášení</a>
+                <a href="index.php?page=register">Registrace</a>
+            <?php endif; ?>
         </nav>
     </header>
+
+    <?php if ($flash): ?>
+        <p><?= htmlspecialchars($flash) ?></p>
+    <?php endif; ?>
 
     <main>
         <?= $content ?>
