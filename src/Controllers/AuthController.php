@@ -97,7 +97,7 @@ class AuthController
                     $error = 'Váš účet ještě nebyl schválen administrátorem.';
                 } else {
                     Auth::login($user);
-                    $_SESSION['flash'] = "Vítej, " . $user['name'] . "!";
+                    $_SESSION['flash'] = "Vítejte, " . $user['name'] . "!";
                     Router::redirect('home');
                 }
             }

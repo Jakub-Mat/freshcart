@@ -13,7 +13,7 @@ class Auth
         session_regenerate_id(true);
 
         //do seesion ukladame jen id,jmeno a roli
-        $_SESSION['user_id'] = [
+        $_SESSION['user'] = [
             'id' => (int) $user['id'],
             'name' => $user['name'],
             'role' => $user['role']
@@ -22,13 +22,13 @@ class Auth
 
     public static function logout(): void 
     {
-        unset($_SESSION['user_id']);
+        unset($_SESSION['user']);
         session_regenerate_id(true);
     }
 
     public static function user(): ?array 
     {
-        return $_SESSION['user_id'] ?? null;
+        return $_SESSION['user'] ?? null;
     }
     
     public static function check(): bool
@@ -48,7 +48,7 @@ class Auth
     public static function requireLogin(): void
     {
         if (!self::check()) {
-            $_SESSION['flash'] = 'Pro tuto stránku se musíš přihlásit.';
+            $_SESSION['flash'] = 'Pro tuto stránku se musíte přihlásit.';
             Router::redirect('login');
         }
     }
