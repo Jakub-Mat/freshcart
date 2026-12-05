@@ -4,6 +4,7 @@ namespace App\Core;
 
 use App\Controllers\AuthController;
 use App\Controllers\HomeController;
+use App\Controllers\AdminController;
 
 class Router
 {
@@ -12,7 +13,8 @@ class Router
         'home' => [HomeController::class, 'index'],
         'register' => [AuthController::class, 'register'],
         'login'    => [AuthController::class, 'login'],
-        'logout'   => [AuthController::class, 'logout']
+        'logout'   => [AuthController::class, 'logout'],
+        'admin'    => [AdminController::class, 'index']
     ];
 
     public function dispatch(string $page): void

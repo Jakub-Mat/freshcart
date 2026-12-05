@@ -1,18 +1,27 @@
 <!DOCTYPE html>
 <html lang="cs">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($title ?? 'FreshCart') ?> | FreshCart</title>
 </head>
+
 <body>
     <header>
         <h1>FreshCart</h1>
         <nav>
             <a href="index.php?page=home">Produkty</a>
 
+            <?php if ($currentUser && $currentUser['role'] === 'admin'): ?>
+                <a href="index.php?page=admin">Správa uživatelů</a>
+            <?php endif; ?>
+
             <?php if ($currentUser): ?>
-                <span>Přihlášen: <?= htmlspecialchars($currentUser['name']) ?></span>
+                <span>
+                    Přihlášen: <?= htmlspecialchars($currentUser['name']) ?>
+                    (<?= htmlspecialchars($roleNames[$currentUser['role']] ?? '') ?>)
+                </span>
                 <form method="post" action="index.php?page=logout" style="display:inline">
                     <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken) ?>">
                     <button type="submit">Odhlásit</button>
@@ -36,4 +45,5 @@
         <p>&copy; FreshCart</p>
     </footer>
 </body>
+
 </html>

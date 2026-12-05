@@ -12,6 +12,7 @@ class AuthController
 {
     public function register(): void
     {
+        Auth::requireGuest();
         $errors = [];
         $old = ['name' => '', 'email' => '', 'role' => 'consumer'];
 
@@ -73,6 +74,7 @@ class AuthController
 
     public function login(): void
     {
+        Auth::requireGuest();
         $error = null;
         $email = '';
 
