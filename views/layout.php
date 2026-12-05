@@ -1,3 +1,9 @@
+<?php $currentUser = $currentUser ?? null; ?>
+<?php $csrfToken = $csrfToken ?? "null"; ?>
+<?php $flash = $flash ?? false; ?>
+<?php $content = $content ?? "null"; ?>
+
+
 <!DOCTYPE html>
 <html lang="cs">
 
@@ -12,6 +18,7 @@
         <h1>FreshCart</h1>
         <nav>
             <a href="index.php?page=home">Produkty</a>
+            <a href="index.php?page=about">O nás</a>
 
             <?php if ($currentUser && $currentUser['role'] === 'admin'): ?>
                 <a href="index.php?page=admin">Správa uživatelů</a>

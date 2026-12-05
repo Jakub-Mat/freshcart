@@ -11,9 +11,14 @@ class HomeController
     {
         $model = new ProductModel();
 
-        View::render('home',[
+        View::render('home', [
             'title' => 'Produkty',
             'products' => $model->getAll()
         ]);
+    }
+
+    public function about(): void
+    {
+        View::render('about', ['title' => 'O nás']);
     }
 }

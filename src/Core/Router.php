@@ -14,7 +14,9 @@ class Router
         'register' => [AuthController::class, 'register'],
         'login'    => [AuthController::class, 'login'],
         'logout'   => [AuthController::class, 'logout'],
-        'admin'    => [AdminController::class, 'index']
+        'admin'    => [AdminController::class, 'index'],
+        'admin-approve' => [AdminController::class, 'approve'],
+        'about' => [HomeController::class, 'about'],
     ];
 
     public function dispatch(string $page): void

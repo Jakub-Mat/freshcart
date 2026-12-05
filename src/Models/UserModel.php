@@ -40,4 +40,28 @@ class UserModel
             'approved' => $approved
         ]);
     }
+
+    public function getAll(): array
+    {
+        $stmt = Database::get()->query(
+            "SELECT id, email, name, role, is_approved, created_at
+             FROM users
+             ORDER BY (role = 'supplier' AND is_approved = 0) DESC, role, name"
+        );
+        return $stmt->fetchAll();
+    }
+
+     public function setApproved(int $id, bool $approved): bool
+    {
+        $stmt = Database::get()->prepare(
+            "UPDATE users SET is_approved = :approved
+             WHERE id = :id AND role = 'supplier'"
+        );
+        $stmt->execute([
+            'approved' => $approved ? 1 : 0,
+            'id'       => $id,
+        ]);
+
+        return $stmt->rowCount() > 0;
+    }
 }
