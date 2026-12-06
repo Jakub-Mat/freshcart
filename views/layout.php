@@ -20,8 +20,14 @@
             <a href="index.php?page=home">Produkty</a>
             <a href="index.php?page=about">O nás</a>
 
+            <!-- když jsi admin -->
             <?php if ($currentUser && $currentUser['role'] === 'admin'): ?>
                 <a href="index.php?page=admin">Správa uživatelů</a>
+            <?php endif; ?>
+                
+            <!-- když jsi dodavatel -->
+            <?php if ($currentUser && $currentUser['role'] === 'supplier'): ?>
+                <a href="index.php?page=supplier">Moje produkty</a>
             <?php endif; ?>
 
             <?php if ($currentUser): ?>

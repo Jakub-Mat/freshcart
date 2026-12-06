@@ -5,6 +5,7 @@ namespace App\Core;
 use App\Controllers\AuthController;
 use App\Controllers\HomeController;
 use App\Controllers\AdminController;
+use App\Controllers\SupplierController;
 
 class Router
 {
@@ -12,16 +13,20 @@ class Router
     private array $routes = [
         'home' => [HomeController::class, 'index'],
         'register' => [AuthController::class, 'register'],
-        'login'    => [AuthController::class, 'login'],
-        'logout'   => [AuthController::class, 'logout'],
-        'admin'    => [AdminController::class, 'index'],
+        'login' => [AuthController::class, 'login'],
+        'logout' => [AuthController::class, 'logout'],
+        'admin' => [AdminController::class, 'index'],
         'admin-approve' => [AdminController::class, 'approve'],
         'about' => [HomeController::class, 'about'],
+        'supplier' => [SupplierController::class, 'index'],
+        'supplier-product-new'  => [SupplierController::class, 'create'],
+        'supplier-product-edit' => [SupplierController::class, 'edit'],
+        'supplier-product-toggle' => [SupplierController::class, 'toggle'],
     ];
 
     public function dispatch(string $page): void
     {
-        if (!isset($this->routes[$page])){
+        if (!isset($this->routes[$page])) {
             http_response_code(404);
             //Special chars je kvůli XSS útokům, aby se neprovedl škodlivý kód, pokud by někdo zadal do URL škodlivý kód.
             echo "Stránka " . htmlspecialchars($page) . " neexistuje.";
