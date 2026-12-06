@@ -64,4 +64,18 @@ class UserModel
 
         return $stmt->rowCount() > 0;
     }
+
+    //tato metoda je tady kdyby se admin rozhodl nějakeho dodavatele odebrat
+    //tak dodavatel zůstane approved dokud neskončí session tohle to fixne:
+    public function isSupplierApproved(int $id): bool
+    {
+        $stmt = Database::get()->prepare(
+            "SELECT is_approved
+             FROM users
+             WHERE id = :id AND role = 'supplier'"
+        );
+        $stmt->execute(['id' => $id]);
+
+        return (int) $stmt->fetchColumn() === 1;
+    }
 }

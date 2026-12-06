@@ -9,5 +9,11 @@ session_start();
 
 $page = $_GET['page'] ?? 'home';
 
+if (!is_string($page)) {
+    http_response_code(404);
+    echo 'Neplatný parametr stránky.';
+    exit;
+}
+
 $router = new Router();
 $router->dispatch($page);

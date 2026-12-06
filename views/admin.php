@@ -16,7 +16,7 @@
             <td> <?= htmlspecialchars($roleNames[$u['role']] ?? $u['role']) ?></td>
 
             <?php if ($u['role'] === 'supplier'): ?>
-                <td><?=  (int) $u['is_approved'] === 1 ? 'scvhálen' : 'Čeká na schválení'?></td>
+                <td><?=  (int) $u['is_approved'] === 1 ? 'schválen' : 'Čeká na schválení'?></td>
                 <td>
                     <form method="post" action="index.php?page=admin-approve">
                         <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken ?? '') ?>">

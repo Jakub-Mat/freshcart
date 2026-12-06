@@ -4,6 +4,7 @@ namespace App\Core;
 
 use App\Core\Router;
 use App\Core\View;
+use App\Models\UserModel;
 
 class Auth
 {
@@ -58,7 +59,20 @@ class Auth
     {
         self::requireLogin();
 
-        if (!self::hasRole(...$roles)) {
+        $roleAllowed = self::hasRole(...$roles);
+        $supplierNotApproved = false;
+        $user = self::user();
+
+        if (
+            $roleAllowed
+            && in_array('supplier', $roles, true)
+            && $user !== null
+            && $user['role'] === 'supplier'
+        ) {
+            $supplierNotApproved = !(new UserModel())->isSupplierApproved((int) $user['id']);
+        }
+
+        if (!$roleAllowed || $supplierNotApproved) {
             http_response_code(403);
             View::render('403', ['title' => 'Přístup zamítnut']);
             exit;
