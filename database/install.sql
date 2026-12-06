@@ -4,6 +4,10 @@ CREATE DATABASE IF NOT EXISTS freshcart
   CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE freshcart;
 
+CREATE USER IF NOT EXISTS 'freshcart'@'localhost' IDENTIFIED BY 'freshcart_heslo';
+GRANT ALL PRIVILEGES ON freshcart.* TO 'freshcart'@'localhost';
+FLUSH PRIVILEGES;
+
 DROP TABLE IF EXISTS products;
 DROP TABLE IF EXISTS users;
 
