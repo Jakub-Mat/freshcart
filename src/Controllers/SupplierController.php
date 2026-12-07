@@ -7,6 +7,7 @@ use App\Core\Csrf;
 use App\Core\Router;
 use App\Core\View;
 use App\Models\ProductModel;
+use App\Core\ImageUploader;
 
 class SupplierController
 {
@@ -31,10 +32,17 @@ class SupplierController
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             [$errors, $old, $price] = $this->readForm();
+            // soubor ukládáme až tehdy, když je zbytek formuláře v pořádku
+            $image = empty($errors) ? $this->handleImage($errors) : null;
 
             if (empty($errors)) {
                 (new ProductModel())->create(
-                    Auth::user()['id'], $old['name'], $old['description'], $price, $old['unit']
+                    Auth::user()['id'],
+                    $old['name'],
+                    $old['description'],
+                    $price,
+                    $old['unit'],
+                    $image
                 );
                 $_SESSION['flash'] = 'Produkt byl přidán.';
                 Router::redirect('supplier');
@@ -47,6 +55,7 @@ class SupplierController
             'units' => self::UNITS,
             'errors' => $errors,
             'old' => $old,
+            'currentImage' => null
         ]);
     }
 
@@ -77,9 +86,16 @@ class SupplierController
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             [$errors, $old, $price] = $this->readForm();
+            $image = empty($errors) ? $this->handleImage($errors) : null;
 
             if (empty($errors)) {
-                $model->update($id, $supplierId, $old['name'], $old['description'], $price, $old['unit']);
+                $model->update($id, $supplierId, $old['name'], $old['description'], $price, $old['unit'], $image);
+
+                // nový obrázek nahradil starý, starý soubor proto smažeme z disku
+                if ($image !== null && $product['image'] !== null) {
+                    ImageUploader::delete($product['image']);
+                }
+
                 $_SESSION['flash'] = 'Produkt byl upraven.';
                 Router::redirect('supplier');
             }
@@ -91,6 +107,7 @@ class SupplierController
             'units' => self::UNITS,
             'errors' => $errors,
             'old' => $old,
+            'currentImage' => $product['image']
         ]);
     }
 
@@ -158,5 +175,22 @@ class SupplierController
     {
         $value = $_POST[$key] ?? '';
         return is_string($value) ? $value : '';
+    }
+
+    // Zpracuje nahraný obrázek. Vrací název souboru, nebo null (nic nenahráno / chyba, ta se přidá do $errors)
+    private function handleImage(array &$errors): ?string
+    {
+        $file = $_FILES['image'] ?? null;
+
+        if (!is_array($file) || ($file['error'] ?? null) === UPLOAD_ERR_NO_FILE) {
+            return null;
+        }
+
+        try {
+            return ImageUploader::save($file);
+        } catch (\RuntimeException $e) {
+            $errors[] = $e->getMessage();
+            return null;
+        }
     }
 }

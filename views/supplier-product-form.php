@@ -8,13 +8,13 @@
     </ul>
 <?php endif; ?>
 
-<form method="post" action="<?= htmlspecialchars($formAction) ?>">
+<form method="post" action="<?= htmlspecialchars($formAction) ?>" enctype="multipart/form-data">
     <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken) ?>">
 
     <p>
         <label>Název<br>
             <input type="text" name="name" maxlength="150" required
-                   value="<?= htmlspecialchars($old['name']) ?>">
+                value="<?= htmlspecialchars($old['name']) ?>">
         </label>
     </p>
     <p>
@@ -25,7 +25,7 @@
     <p>
         <label>Cena (Kč)<br>
             <input type="text" name="price" inputmode="decimal" required
-                   value="<?= htmlspecialchars($old['price']) ?>">
+                value="<?= htmlspecialchars($old['price']) ?>">
         </label>
     </p>
     <p>
@@ -39,6 +39,15 @@
             </select>
         </label>
     </p>
+    <p>
+        <label>Obrázek (JPG, PNG nebo WebP, max. 2 MB)<br>
+            <?php if (!empty($currentImage)): ?>
+                <img src="uploads/<?= htmlspecialchars($currentImage) ?>" alt="Současný obrázek" width="100"><br>
+            <?php endif; ?>
+            <input type="file" name="image" accept="image/jpeg,image/png,image/webp">
+        </label>
+    </p>
+
     <button type="submit">Uložit</button>
     <a href="index.php?page=supplier">Zrušit</a>
 </form>
