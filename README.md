@@ -7,6 +7,7 @@ Jednoduchá webová aplikace pro prohlížení nabídky potravin. FreshCart vzni
 ## Funkce
 
 - Přehled dostupných produktů a jejich cen
+- Dodavatelé mohou k produktům přidat obrázek (miniaturu) ve formátu JPG, PNG nebo WebP (max. 2 MB)
 - Registrace a přihlášení uživatelů
 - Registrace dodavatelů s následným schválením administrátorem
 - Administrace uživatelů a správa schválení dodavatelů
@@ -20,15 +21,21 @@ Jednoduchá webová aplikace pro prohlížení nabídky potravin. FreshCart vzni
 
 1. Spusťte lokální webový server a MySQL nebo MariaDB.
 2. Umístěte soubory projektu do kořenové složky webového serveru.
-3. Naimportujte `database/install.sql` do databáze. Například z příkazové řádky:
+3. Zajistěte, aby složka `uploads/` byla zapisovatelná pro uživatele webového serveru. Na systémech s uživatelem `www-data` spusťte z kořenové složky projektu:
+
+   ```bash
+   sudo chgrp www-data uploads && sudo chmod 775 uploads
+   ```
+
+4. Naimportujte `database/install.sql` do databáze. Například z příkazové řádky:
 
    ```bash
    mysql -u root -p < database/install.sql
    ```
 
    Skript vytvoří databázi, databázového uživatele, tabulky a ukázkové uživatele a produkty.
-4. Pokud vaše lokální databáze používá jiné přihlašovací údaje, upravte je v `src/Core/Database.php`.
-5. Otevřete aplikaci na lokální adrese nakonfigurované ve vašem webovém serveru, obvykle `http://localhost`.
+5. Pokud vaše lokální databáze používá jiné přihlašovací údaje, upravte je v `src/Core/Database.php`.
+6. Otevřete aplikaci na lokální adrese nakonfigurované ve vašem webovém serveru, obvykle `http://localhost`.
 
 > **Upozornění:** `database/install.sql` před vytvořením tabulek maže stávající tabulky `products` a `users` ve vybrané databázi. Opětovný import proto odstraní jejich dosavadní obsah.
 
