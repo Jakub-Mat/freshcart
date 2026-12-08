@@ -41,6 +41,8 @@ Jednoduchá webová aplikace pro prohlížení nabídky potravin. FreshCart vzni
 
 ### Spuštění na Ubuntu wsl
 
+Skript předpokládá, že jsou v Ubuntu/WSL již nainstalované Apache 2 a MariaDB a že jsou dostupné služby `apache2` a `mariadb`. Samotné balíčky neinstaluje; pouze spustí služby a naimportuje databázi.
+
 Z kořenové složky projektu spusťte:
 
 ```bash
