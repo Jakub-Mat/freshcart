@@ -39,6 +39,16 @@ Jednoduchá webová aplikace pro prohlížení nabídky potravin. FreshCart vzni
 
 > **Upozornění:** `database/install.sql` před vytvořením tabulek maže stávající tabulky `products` a `users` ve vybrané databázi. Opětovný import proto odstraní jejich dosavadní obsah.
 
+### Spuštění na Ubuntu wsl
+
+Z kořenové složky projektu spusťte:
+
+```bash
+bash start-server.sh
+```
+
+Skript spustí Apache a MariaDB, vypíše adresy serverů a naimportuje `database/install.sql`. Aplikace bude dostupná na `http://localhost/freshcart/` a databáze na `localhost:3306`. Import SQL při každém spuštění znovu vytvoří tabulky a smaže jejich dosavadní obsah.
+
 ## Ukázkové účty
 
 | Role | E-mail | Heslo |
