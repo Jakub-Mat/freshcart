@@ -8,6 +8,7 @@ use App\Core\Router;
 use App\Core\View;
 use App\Models\ProductModel;
 use App\Core\ImageUploader;
+use App\Models\OrderModel;
 
 class SupplierController
 {
@@ -20,6 +21,16 @@ class SupplierController
         View::render('supplier-products', [
             'title' => 'Moje produkty',
             'products' => (new ProductModel())->getBySupplier(Auth::user()['id']),
+        ]);
+    }
+
+    public function orders(): void
+    {
+        Auth::requireRole('supplier');
+
+        View::render('supplier-orders', [
+            'title' => 'Objednávky',
+            'orders' => (new OrderModel())->getBySupplier(Auth::user()['id']),
         ]);
     }
 
@@ -128,6 +139,34 @@ class SupplierController
         Router::redirect('supplier');
     }
 
+    public function completeOrder(): void
+    {
+        Auth::requireRole('supplier');
+
+        if (
+            $_SERVER['REQUEST_METHOD'] === 'POST'
+            && Csrf::verify($_POST['csrf'] ?? null)
+        ) {
+            $orderId = filter_var(
+                $_POST['order_id'] ?? null,
+                FILTER_VALIDATE_INT
+            );
+
+            if ($orderId !== false && $orderId !== null) {
+                $success = (new OrderModel())->markDone(
+                    $orderId,
+                    Auth::user()['id']
+                );
+
+                $_SESSION['flash'] = $success
+                    ? 'Objednávka byla označena jako vyřízená.'
+                    : 'Objednávku se nepodařilo změnit.';
+            }
+        }
+
+        Router::redirect('supplier-orders');
+    }
+    
     // Načte a zvaliduje formulář. Vrací [chyby, hodnoty pro znovuvyplnění, cena jako číslo]
     private function readForm(): array
     {

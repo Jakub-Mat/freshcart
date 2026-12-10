@@ -92,4 +92,66 @@ class OrderModel
 
         return array_values($orders);
     }
+
+    public function getBySupplier(int $supplierId): array
+    {
+        $stmt = Database::get()->prepare(
+            'SELECT o.id, o.status, o.created_at, u.name AS consumer_name,
+                i.product_name, i.unit, i.unit_price, i.quantity
+         FROM orders o
+         JOIN users u ON u.id = o.consumer_id
+         JOIN order_items i ON i.order_id = o.id
+         WHERE o.supplier_id = :supplier_id
+         ORDER BY o.created_at DESC, o.id DESC, i.id'
+        );
+        $stmt->execute(['supplier_id' => $supplierId]);
+
+        $orders = [];
+        foreach ($stmt->fetchAll() as $row) {
+            $id = (int) $row['id'];
+
+            if (!isset($orders[$id])) {
+                $orders[$id] = [
+                    'id' => $id,
+                    'status' => $row['status'],
+                    'created_at' => $row['created_at'],
+                    'consumer_name' => $row['consumer_name'],
+                    'items' => [],
+                    'total' => 0.0,
+                ];
+            }
+
+            $subtotal = (float) $row['unit_price'] * (int) $row['quantity'];
+
+            $orders[$id]['items'][] = [
+                'product_name' => $row['product_name'],
+                'unit' => $row['unit'],
+                'unit_price' => $row['unit_price'],
+                'quantity' => (int) $row['quantity'],
+                'subtotal' => $subtotal,
+            ];
+
+            $orders[$id]['total'] += $subtotal;
+        }
+
+        return array_values($orders);
+    }
+
+    public function markDone(int $orderId, int $supplierId): bool
+    {
+        $stmt = Database::get()->prepare(
+            "UPDATE orders
+         SET status = 'done'
+         WHERE id = :order_id
+           AND supplier_id = :supplier_id
+           AND status = 'pending'"
+        );
+
+        $stmt->execute([
+            'order_id' => $orderId,
+            'supplier_id' => $supplierId,
+        ]);
+
+        return $stmt->rowCount() > 0;
+    }
 }

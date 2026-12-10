@@ -24,6 +24,8 @@ class Router
         'supplier-product-new'  => [SupplierController::class, 'create'],
         'supplier-product-edit' => [SupplierController::class, 'edit'],
         'supplier-product-toggle' => [SupplierController::class, 'toggle'],
+        'supplier-orders' => [SupplierController::class, 'orders'],
+        'supplier-order-complete' => [SupplierController::class, 'completeOrder'],
         'cart' => [CartController::class, 'index'],
         'cart-add' => [CartController::class, 'add'],
         'cart-update' => [CartController::class, 'update'],
