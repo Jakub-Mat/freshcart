@@ -154,4 +154,25 @@ class OrderModel
 
         return $stmt->rowCount() > 0;
     }
+
+    public function getProductStatistics(int $supplierId): array
+    {
+        $stmt = Database::get()->prepare(
+            'SELECT
+            p.id,
+            p.name,
+            p.unit,
+            COALESCE(SUM(oi.quantity), 0) AS ordered_quantity
+         FROM products p
+         LEFT JOIN order_items oi ON oi.product_id = p.id
+         LEFT JOIN orders o ON o.id = oi.order_id
+         WHERE p.supplier_id = :supplier_id
+         GROUP BY p.id, p.name, p.unit
+         ORDER BY ordered_quantity DESC, p.name ASC'
+        );
+
+        $stmt->execute(['supplier_id' => $supplierId]);
+
+        return $stmt->fetchAll();
+    }
 }

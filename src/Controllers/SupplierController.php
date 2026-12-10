@@ -34,6 +34,18 @@ class SupplierController
         ]);
     }
 
+    public function statistics(): void
+    {
+        Auth::requireRole('supplier');
+
+        View::render('supplier-statistics', [
+            'title' => 'Statistiky produktů',
+            'statistics' => (new OrderModel())->getProductStatistics(
+                Auth::user()['id']
+            ),
+        ]);
+    }
+
     public function create(): void
     {
         Auth::requireRole('supplier');
@@ -166,7 +178,7 @@ class SupplierController
 
         Router::redirect('supplier-orders');
     }
-    
+
     // Načte a zvaliduje formulář. Vrací [chyby, hodnoty pro znovuvyplnění, cena jako číslo]
     private function readForm(): array
     {

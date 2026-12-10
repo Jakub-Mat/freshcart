@@ -29,6 +29,7 @@
             <?php if ($currentUser && $currentUser['role'] === 'supplier'): ?>
                 <a href="index.php?page=supplier">Moje produkty</a>
                 <a href="index.php?page=supplier-orders">Objednávky</a>
+                <a href="index.php?page=supplier-statistics">Statistiky</a>
             <?php endif; ?>
 
             <!-- Když jsi zákazník -->
