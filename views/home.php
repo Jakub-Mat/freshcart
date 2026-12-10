@@ -1,42 +1,44 @@
-<h2>Produkty</h2>
+<h2 class="mb-4">Produkty</h2>
 
 <?php $isConsumer = $currentUser && $currentUser['role'] === 'consumer'; ?>
 
 <?php if (empty($products)): ?>
-    <p>Zatím tu nejsou žádné produkty.</p>
+    <p class="text-muted">Zatím tu nejsou žádné produkty.</p>
 <?php else: ?>
-    <table>
-        <tr>
-            <th>Foto</th>
-            <th>Název</th>
-            <th>Cena</th>
-            <?php if ($isConsumer): ?>
-                <th>Košík</th>
-            <?php endif; ?>
-        </tr>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
         <?php foreach ($products as $p): ?>
-            <tr>
-                <td>
+            <div class="col">
+                <div class="card h-100 shadow-sm">
                     <?php if (!empty($p['image'])): ?>
-                        <img src="uploads/<?= htmlspecialchars($p['image']) ?>" alt="<?= htmlspecialchars($p['name']) ?>" width="60">
+                        <img src="uploads/<?= htmlspecialchars($p['image']) ?>"
+                            alt="<?= htmlspecialchars($p['name']) ?>"
+                            class="card-img-top" style="height:180px; object-fit:cover">
+                    <?php else: ?>
+                        <div class="bg-secondary-subtle d-flex align-items-center justify-content-center text-muted"
+                            style="height:180px">Bez fotky</div>
                     <?php endif; ?>
-                </td>
-                <td><?= htmlspecialchars($p['name']) ?></td>
-                <td>
-                    <?= number_format((float) $p['price'], 2, ',', ' ') ?> Kč /
-                    <?= htmlspecialchars($p['unit']) ?>
-                </td>
-                <?php if ($isConsumer): ?>
-                    <td>
-                        <form method="post" action="index.php?page=cart-add">
-                            <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken) ?>">
-                            <input type="hidden" name="product_id" value="<?= (int) $p['id'] ?>">
-                            <input type="number" name="quantity" value="1" min="1" max="99" required aria-label="Množství">
-                            <button type="submit">Do košíku</button>
-                        </form>
-                    </td>
-                <?php endif; ?>
-            </tr>
+
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title"><?= htmlspecialchars($p['name']) ?></h5>
+                        <p class="card-text fw-bold text-success">
+                            <?= number_format((float) $p['price'], 2, ',', ' ') ?> Kč /
+                            <?= htmlspecialchars($p['unit']) ?>
+                        </p>
+
+                        <?php if ($isConsumer): ?>
+                            <form method="post" action="index.php?page=cart-add" class="mt-auto">
+                                <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken) ?>">
+                                <input type="hidden" name="product_id" value="<?= (int) $p['id'] ?>">
+                                <div class="input-group">
+                                    <input type="number" name="quantity" value="1" min="1" max="99"
+                                        required aria-label="Množství" class="form-control">
+                                    <button type="submit" class="btn btn-success">Do košíku</button>
+                                </div>
+                            </form>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
         <?php endforeach; ?>
-    </table>
+    </div>
 <?php endif; ?>

@@ -13,6 +13,7 @@ class Router
 {
     // Povolené stránky: ?page=... => [třída controlleru, metoda]
     private array $routes = [
+        'welcome' => [HomeController::class, 'welcome'],
         'home' => [HomeController::class, 'index'],
         'register' => [AuthController::class, 'register'],
         'login' => [AuthController::class, 'login'],
@@ -40,7 +41,7 @@ class Router
         if (!isset($this->routes[$page])) {
             http_response_code(404);
             //Special chars je kvůli XSS útokům, aby se neprovedl škodlivý kód, pokud by někdo zadal do URL škodlivý kód.
-            echo "Stránka " . htmlspecialchars($page) . " neexistuje.";
+            View::render('404', ['title' => 'Nenalezeno']);
             return;
         }
 

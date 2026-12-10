@@ -20,6 +20,7 @@ class View
         ];
         $flash = $_SESSION['flash'] ?? null;
         unset($_SESSION['flash']);
+        $activePage = $_GET['page'] ?? 'welcome';
 
         //1)vykreslíme šablonu stránky do paměti
         ob_start();

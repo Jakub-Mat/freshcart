@@ -21,4 +21,9 @@ class HomeController
     {
         View::render('about', ['title' => 'O nás']);
     }
+
+        public function welcome(): void
+    {
+        View::render('welcome', ['title' => 'Vítejte']);
+    }
 }
