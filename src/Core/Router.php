@@ -6,6 +6,7 @@ use App\Controllers\AuthController;
 use App\Controllers\HomeController;
 use App\Controllers\AdminController;
 use App\Controllers\SupplierController;
+use App\Controllers\CartController;
 
 class Router
 {
@@ -22,6 +23,9 @@ class Router
         'supplier-product-new'  => [SupplierController::class, 'create'],
         'supplier-product-edit' => [SupplierController::class, 'edit'],
         'supplier-product-toggle' => [SupplierController::class, 'toggle'],
+        'cart' => [CartController::class, 'index'],
+        'cart-add' => [CartController::class, 'add'],
+        'cart-update' => [CartController::class, 'update'],
     ];
 
     public function dispatch(string $page): void

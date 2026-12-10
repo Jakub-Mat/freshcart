@@ -11,6 +11,9 @@ FLUSH PRIVILEGES;
 DROP TABLE IF EXISTS products;
 DROP TABLE IF EXISTS users;
 
+DROP TABLE IF EXISTS order_items;
+DROP TABLE IF EXISTS orders;
+
 CREATE TABLE users (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   email VARCHAR(190) NOT NULL UNIQUE,
@@ -34,6 +37,27 @@ CREATE TABLE products (
   FOREIGN KEY (supplier_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
+CREATE TABLE orders (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  consumer_id INT UNSIGNED NOT NULL,
+  supplier_id INT UNSIGNED NOT NULL,
+  status ENUM('pending','done') NOT NULL DEFAULT 'pending',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (consumer_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (supplier_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE order_items (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  order_id INT UNSIGNED NOT NULL,
+  product_id INT UNSIGNED NULL,
+  product_name VARCHAR(150) NOT NULL,
+  unit VARCHAR(20) NOT NULL,
+  unit_price DECIMAL(10,2) NOT NULL,
+  quantity INT UNSIGNED NOT NULL,
+  FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+  FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE SET NULL
+);
 -- hesla jsou dodavatel123, admin123 a konzument123
 INSERT INTO users (email, password_hash, name, role, is_approved) VALUES
 ('dodavatel@freshcart.test', '$2y$10$tduK6Vea1E.qo7kA5ORt7.HGRxpnHYb0QgxhC4FgjzR7tN78wHHc.', 'Farma Novák', 'supplier', 1),

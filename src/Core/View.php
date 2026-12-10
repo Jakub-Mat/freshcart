@@ -12,6 +12,7 @@ class View
         //proměnné, které mají k dispozici všechny šablony
         $currentUser = Auth::user();
         $csrfToken = Csrf::token();
+        $cartCount = Cart::count();
         $roleNames = [
             'consumer' => 'konzument',
             'supplier' => 'dodavatel',

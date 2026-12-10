@@ -25,6 +25,29 @@ class ProductModel
         return $row === false ? null : $row;
     }
 
+    public function getActiveByIds(array $ids): array
+    {
+        $ids = array_values(array_unique(array_map('intval', $ids)));
+        if ($ids === []) {
+            return [];
+        }
+
+        $placeholders = implode(',', array_fill(0, count($ids), '?'));
+        $stmt = Database::get()->prepare(
+            "SELECT p.id, p.supplier_id, p.name, p.price, p.unit, p.image, u.name AS supplier_name
+         FROM products p
+         JOIN users u ON u.id = p.supplier_id
+         WHERE p.is_active = 1 AND p.id IN ($placeholders)"
+        );
+        $stmt->execute($ids);
+
+        $result = [];
+        foreach ($stmt->fetchAll() as $row) {
+            $result[(int) $row['id']] = $row;
+        }
+        return $result;
+    }
+
     public function getByMaxPrice(float $max): array
     {
         $stmt = Database::get()->prepare(

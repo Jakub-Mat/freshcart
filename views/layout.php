@@ -2,7 +2,7 @@
 <?php $csrfToken = $csrfToken ?? "null"; ?>
 <?php $flash = $flash ?? false; ?>
 <?php $content = $content ?? "null"; ?>
-
+<?php $cartCount = $cartCount ?? 0; ?>
 
 <!DOCTYPE html>
 <html lang="cs">
@@ -24,12 +24,16 @@
             <?php if ($currentUser && $currentUser['role'] === 'admin'): ?>
                 <a href="index.php?page=admin">Správa uživatelů</a>
             <?php endif; ?>
-                
+
             <!-- když jsi dodavatel -->
             <?php if ($currentUser && $currentUser['role'] === 'supplier'): ?>
                 <a href="index.php?page=supplier">Moje produkty</a>
             <?php endif; ?>
 
+            <?php if ($currentUser && $currentUser['role'] === 'consumer'): ?>
+                <a href="index.php?page=cart">Košík (<?= (int) $cartCount ?>)</a>
+            <?php endif; ?>
+            
             <?php if ($currentUser): ?>
                 <span>
                     Přihlášen: <?= htmlspecialchars($currentUser['name']) ?>
