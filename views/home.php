@@ -20,9 +20,11 @@
 
                     <div class="card-body d-flex flex-column">
                         <h5 class="card-title"><?= htmlspecialchars($p['name']) ?></h5>
-                        <p class="card-text fw-bold text-success">
-                            <?= number_format((float) $p['price'], 2, ',', ' ') ?> Kč /
-                            <?= htmlspecialchars($p['unit']) ?>
+                        <p class="card-text mb-2">
+                            <span class="fs-4 fw-bold text-success">
+                                <?= number_format((float) $p['price'], 2, ',', ' ') ?> Kč
+                            </span>
+                            <span class="small text-muted">/ <?= htmlspecialchars($p['unit']) ?></span>
                         </p>
 
                         <?php if ($isConsumer): ?>

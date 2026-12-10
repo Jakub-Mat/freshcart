@@ -76,6 +76,18 @@ class CartController
         Router::redirect('cart');
     }
 
+    public function clear(): void
+    {
+        Auth::requireRole('consumer');
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && Csrf::verify($_POST['csrf'] ?? null)) {
+            Cart::clear();
+            $_SESSION['flash'] = 'Košík byl vyprázdněn.';
+        }
+
+        Router::redirect('cart');
+    }
+
     private function buildLines(): array
     {
         $items = Cart::items();

@@ -32,6 +32,7 @@ class Router
         'cart' => [CartController::class, 'index'],
         'cart-add' => [CartController::class, 'add'],
         'cart-update' => [CartController::class, 'update'],
+        'cart-clear' => [CartController::class, 'clear'],
         'order-create' => [OrderController::class, 'create'],
         'orders' => [OrderController::class, 'index'],
     ];

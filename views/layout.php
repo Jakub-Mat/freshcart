@@ -109,29 +109,29 @@
             background-color: var(--fc-olive);
         }
 
-        .form-control,
-        .form-select {
-            background-color: #fff;
-            color: #000;
+        .auth-form .form-control,
+        .auth-form .form-select {
+            background-color: var(--fc-background);
+            color: var(--fc-text);
+            transition: none;
         }
 
-        .form-control:focus,
-        .form-select:focus {
-            background-color: #fff;
-            color: #000;
+        .auth-form .form-control:focus,
+        .auth-form .form-select:focus {
+            background-color: var(--fc-background);
+            border-color: var(--fc-green);
+            box-shadow: 0 0 0 0.25rem rgba(67, 100, 54, 0.2);
+            color: var(--fc-text);
         }
 
-        .form-control::placeholder {
-            color: #555;
-        }
-
-        input.form-control:-webkit-autofill,
-        input.form-control:-webkit-autofill:hover,
-        input.form-control:-webkit-autofill:focus,
-        select.form-select:-webkit-autofill {
-            -webkit-box-shadow: 0 0 0 1000px #fff inset;
-            -webkit-text-fill-color: #000;
-            caret-color: #000;
+        .auth-form input.form-control:-webkit-autofill,
+        .auth-form input.form-control:-webkit-autofill:hover,
+        .auth-form input.form-control:-webkit-autofill:focus,
+        .auth-form select.form-select:-webkit-autofill {
+            -webkit-box-shadow: 0 0 0 1000px var(--fc-background) inset;
+            -webkit-text-fill-color: var(--fc-text);
+            caret-color: var(--fc-text);
+            transition: none;
         }
 
         .order-items-scroll {
@@ -316,7 +316,9 @@
 
     <main class="container my-4 flex-grow-1">
         <?php if ($flash): ?>
-            <div class="alert alert-info" role="alert"><?= htmlspecialchars($flash) ?></div>
+            <div class="alert alert-info border-start border-5 border-info shadow-sm" role="alert">
+                <?= htmlspecialchars($flash) ?>
+            </div>
         <?php endif; ?>
 
         <?= $content ?>

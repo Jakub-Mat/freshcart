@@ -14,7 +14,7 @@
                     </div>
                 <?php endif; ?>
 
-                <form method="post" action="index.php?page=register">
+                <form method="post" action="index.php?page=register" class="auth-form">
                     <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken) ?>">
 
                     <div class="mb-3">

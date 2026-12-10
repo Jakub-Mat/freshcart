@@ -8,7 +8,7 @@
                     <div class="alert alert-danger" role="alert"><?= htmlspecialchars($error) ?></div>
                 <?php endif; ?>
 
-                <form method="post" action="index.php?page=login">
+                <form method="post" action="index.php?page=login" class="auth-form">
                     <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken) ?>">
 
                     <div class="mb-3">

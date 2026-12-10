@@ -1,4 +1,12 @@
-<h2 class="mb-4">Košík</h2>
+<div class="d-flex justify-content-between align-items-center gap-3 mb-4">
+    <h2 class="mb-0">Košík</h2>
+    <?php if (!empty($lines)): ?>
+        <form method="post" action="index.php?page=cart-clear" class="m-0">
+            <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken) ?>">
+            <button type="submit" class="btn btn-danger">Odebrat vše</button>
+        </form>
+    <?php endif; ?>
+</div>
 
 <?php if (empty($lines)): ?>
     <div class="alert alert-secondary">
