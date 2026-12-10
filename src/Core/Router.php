@@ -7,6 +7,7 @@ use App\Controllers\HomeController;
 use App\Controllers\AdminController;
 use App\Controllers\SupplierController;
 use App\Controllers\CartController;
+use App\Controllers\OrderController;
 
 class Router
 {
@@ -26,6 +27,8 @@ class Router
         'cart' => [CartController::class, 'index'],
         'cart-add' => [CartController::class, 'add'],
         'cart-update' => [CartController::class, 'update'],
+        'order-create' => [OrderController::class, 'create'],
+        'orders' => [OrderController::class, 'index'],
     ];
 
     public function dispatch(string $page): void

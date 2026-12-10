@@ -19,7 +19,7 @@
         <nav>
             <a href="index.php?page=home">Produkty</a>
             <a href="index.php?page=about">O nás</a>
-
+            
             <!-- když jsi admin -->
             <?php if ($currentUser && $currentUser['role'] === 'admin'): ?>
                 <a href="index.php?page=admin">Správa uživatelů</a>
@@ -32,8 +32,9 @@
 
             <?php if ($currentUser && $currentUser['role'] === 'consumer'): ?>
                 <a href="index.php?page=cart">Košík (<?= (int) $cartCount ?>)</a>
+                <a href="index.php?page=orders">Moje objednávky</a>
             <?php endif; ?>
-            
+
             <?php if ($currentUser): ?>
                 <span>
                     Přihlášen: <?= htmlspecialchars($currentUser['name']) ?>

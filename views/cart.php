@@ -31,7 +31,7 @@
                         <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken) ?>">
                         <input type="hidden" name="product_id" value="<?= (int) $p['id'] ?>">
                         <input type="number" name="quantity" value="<?= (int) $line['quantity'] ?>"
-                               min="0" max="<?= (int) $maxQuantity ?>" required aria-label="Množství">
+                            min="0" max="<?= (int) $maxQuantity ?>" required aria-label="Množství">
                         <button type="submit" name="action" value="update">Změnit</button>
                         <button type="submit" name="action" value="remove">Odebrat</button>
                     </form>
@@ -44,4 +44,8 @@
             <th><?= number_format($total, 2, ',', ' ') ?> Kč</th>
         </tr>
     </table>
+    <form method="post" action="index.php?page=order-create">
+        <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken) ?>">
+        <button type="submit">Odeslat objednávku</button>
+    </form>
 <?php endif; ?>
