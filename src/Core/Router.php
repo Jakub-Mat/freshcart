@@ -19,6 +19,7 @@ class Router
         'logout' => [AuthController::class, 'logout'],
         'admin' => [AdminController::class, 'index'],
         'admin-approve' => [AdminController::class, 'approve'],
+        'admin-user-edit' => [AdminController::class, 'editUser'],
         'about' => [HomeController::class, 'about'],
         'supplier' => [SupplierController::class, 'index'],
         'supplier-product-new'  => [SupplierController::class, 'create'],

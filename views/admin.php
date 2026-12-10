@@ -16,25 +16,38 @@
             <td> <?= htmlspecialchars($roleNames[$u['role']] ?? $u['role']) ?></td>
 
             <?php if ($u['role'] === 'supplier'): ?>
-                <td><?=  (int) $u['is_approved'] === 1 ? 'schválen' : 'Čeká na schválení'?></td>
                 <td>
-                    <form method="post" action="index.php?page=admin-approve">
-                        <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken ?? '') ?>">
-                        <input type="hidden" name="user_id" value="<?= htmlspecialchars((string) $u['id']) ?>">
-                        <?php if ((int) $u["is_approved"] === 1) : ?>
-                            <input type="hidden" name="approved" value="0">
-                            <button type="submit"> Zrušit schválení </button>
-                        <?php else: ?>
-                            <input type="hidden" name="approved" value="1">
-                            <button type="submit"> Schválit </button>
-                        <?php endif; ?>
-                    </form>
+                    <?= (int) $u['is_approved'] === 1
+                        ? 'Schválen'
+                        : 'Čeká na schválení' ?>
                 </td>
             <?php else: ?>
                 <td>-</td>
-                <td></td>
             <?php endif; ?>
+
+            <td>
+                <a href="index.php?page=admin-user-edit&id=<?= (int) $u['id'] ?>">
+                    Upravit
+                </a>
+
+                <?php if ($u['role'] === 'supplier'): ?>
+                    <form method="post" action="index.php?page=admin-approve">
+                        <input type="hidden" name="csrf"
+                            value="<?= htmlspecialchars($csrfToken ?? '') ?>">
+                        <input type="hidden" name="user_id"
+                            value="<?= (int) $u['id'] ?>">
+
+                        <?php if ((int) $u['is_approved'] === 1): ?>
+                            <input type="hidden" name="approved" value="0">
+                            <button type="submit">Zrušit schválení</button>
+                        <?php else: ?>
+                            <input type="hidden" name="approved" value="1">
+                            <button type="submit">Schválit</button>
+                        <?php endif; ?>
+                    </form>
+                <?php endif; ?>
+            </td>
         </tr>
 
-        <?php endforeach; ?>
+    <?php endforeach; ?>
 </table>

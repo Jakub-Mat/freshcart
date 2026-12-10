@@ -20,6 +20,20 @@ class UserModel
         return $row === false ? null : $row;
     }
 
+    public function findById(int $id): ?array
+    {
+        $stmt = Database::get()->prepare(
+            'SELECT id, email, name, role, is_approved
+         FROM users
+         WHERE id = :id'
+        );
+
+        $stmt->execute(['id' => $id]);
+        $user = $stmt->fetch();
+
+        return $user === false ? null : $user;
+    }
+
     public function create(string $email, string $password, string $name, string $role): void
     {
         $hash = password_hash($password, PASSWORD_BCRYPT);
@@ -51,7 +65,23 @@ class UserModel
         return $stmt->fetchAll();
     }
 
-     public function setApproved(int $id, bool $approved): bool
+
+    public function updateDetails(int $id, string $name, string $email): void
+    {
+        $stmt = Database::get()->prepare(
+            'UPDATE users
+         SET name = :name, email = :email
+         WHERE id = :id'
+        );
+
+        $stmt->execute([
+            'name' => $name,
+            'email' => $email,
+            'id' => $id,
+        ]);
+    }
+
+    public function setApproved(int $id, bool $approved): bool
     {
         $stmt = Database::get()->prepare(
             "UPDATE users SET is_approved = :approved
