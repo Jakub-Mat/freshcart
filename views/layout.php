@@ -1,8 +1,9 @@
-<?php $currentUser = $currentUser ?? null; ?>
-<?php $csrfToken = $csrfToken ?? "null"; ?>
-<?php $flash = $flash ?? false; ?>
-<?php $content = $content ?? "null"; ?>
-<?php $cartCount = $cartCount ?? 0; ?>
+<?php /** @var array|null $currentUser */ ?>
+<?php /** @var string $csrfToken */ ?>
+<?php /** @var string|null $flash */ ?>
+<?php /** @var string|false $content */ ?>
+<?php /** @var int $cartCount */ ?>
+<?php /** @var string $activePage */ ?>
 <?php $activeNavClasses = 'active border-bottom border-3 border-white'; ?>
 
 <!DOCTYPE html>

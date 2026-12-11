@@ -1,3 +1,7 @@
+<?php
+/** @var string $csrfToken */ 
+?>
+
 <h2 class="mb-4">Objednávky od zákazníků</h2>
 
 <?php if (empty($orders)): ?>

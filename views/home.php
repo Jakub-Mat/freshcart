@@ -1,3 +1,8 @@
+<?php
+/** @var string $csrfToken $ */
+/** @var array  $currentUser $ */
+?>
+
 <h2 class="mb-4">Produkty</h2>
 
 <?php $isConsumer = $currentUser && $currentUser['role'] === 'consumer'; ?>

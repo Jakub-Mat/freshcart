@@ -1,3 +1,12 @@
+<?php
+/** @var string $csrfToken */ 
+/** @var string $title */ 
+/** @var string $formAction */ 
+/** @var array $old */ 
+/** @var array $units */ 
+
+?>
+
 <div class="row justify-content-center">
     <div class="col-12 col-md-10 col-lg-7">
         <div class="card shadow-sm">

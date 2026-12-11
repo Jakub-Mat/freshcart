@@ -1,3 +1,4 @@
+<?php /** @var array|null $currentUser */ ?>
 <div class="bg-success text-white rounded-3 p-4 p-md-5 mb-5 text-center">
     <img src="assets/freshcartLogo2.jpeg"
         alt="FreshCart"
