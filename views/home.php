@@ -20,6 +20,7 @@
 
                     <div class="card-body d-flex flex-column">
                         <h5 class="card-title"><?= htmlspecialchars($p['name']) ?></h5>
+                        <p class="card-text"><?= htmlspecialchars($p['description'] ?? '') ?></p>
                         <p class="card-text mb-2">
                             <span class="fs-4 fw-bold text-success">
                                 <?= number_format((float) $p['price'], 2, ',', ' ') ?> Kč

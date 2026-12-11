@@ -4,6 +4,7 @@ namespace App\Core;
 
 use App\Core\Router;
 use App\Core\View;
+use App\Core\Cart;
 use App\Models\UserModel;
 
 class Auth
@@ -24,6 +25,7 @@ class Auth
     public static function logout(): void 
     {
         unset($_SESSION['user']);
+        Cart::clear();
         session_regenerate_id(true);
     }
 

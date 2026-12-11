@@ -9,7 +9,10 @@ class ProductModel
     public function getAll(): array
     {
         $stmt = Database::get()->query(
-            'SELECT id, name, price, unit, image FROM products WHERE is_active = 1'
+            'SELECT p.id, p.name, p.description, p.price, p.unit, p.image
+         FROM products p
+         JOIN users u ON u.id = p.supplier_id
+         WHERE p.is_active = 1 AND u.is_approved = 1'
         );
         return $stmt->fetchAll();
     }
@@ -37,7 +40,7 @@ class ProductModel
             "SELECT p.id, p.supplier_id, p.name, p.price, p.unit, p.image, u.name AS supplier_name
          FROM products p
          JOIN users u ON u.id = p.supplier_id
-         WHERE p.is_active = 1 AND p.id IN ($placeholders)"
+         WHERE p.is_active = 1 AND u.is_approved = 1 AND p.id IN ($placeholders)"
         );
         $stmt->execute($ids);
 

@@ -66,7 +66,7 @@ INSERT INTO users (email, password_hash, name, role, is_approved) VALUES
 INSERT INTO products (supplier_id, name, description, price, unit) VALUES
 (1, 'Mléko', 'Čerstvé polotučné mléko', 29.90, 'l'),
 (1, 'Voda', 'Pramenitá voda', 15.90, 'l'),
-(1, 'Chleba', 'Kváskový chléb', 24.90, 'ks');
-(1, 'Jedlá soda', 'Jedlá soda', 24.90, 'ks');
+(1, 'Chleba', 'Kváskový chléb', 24.90, 'ks'),
+(1, 'Jedlá soda', 'Jedlá soda', 24.90, 'ks'),
 
 

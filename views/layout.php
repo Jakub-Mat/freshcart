@@ -13,7 +13,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($title ?? 'FreshCart') ?> | FreshCart</title>
     <link rel="icon" type="image/jpeg" href="assets/freshcartLogo2.jpeg">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/bootstrap/bootstrap.min.css" rel="stylesheet">
     <style>
         :root {
             --fc-green: #436436;
@@ -329,7 +329,7 @@
     </footer>
 
     <!-- JavaScript Bootstrapu, bez něj by hamburger menu na mobilu nefungovalo -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/bootstrap/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>
