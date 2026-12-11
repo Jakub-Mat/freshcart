@@ -9,7 +9,7 @@ class UserModel
     public function findByEmail(string $email): ?array
     {
         $stmt = Database::get()->prepare(
-            'SELECT id, email, password_hash, name, role, is_approved
+            'SELECT id, email, password_hash, name, role, is_approved, auth_version
             FROM users
             WHERE email = :email'
         );
@@ -23,7 +23,7 @@ class UserModel
     public function findById(int $id): ?array
     {
         $stmt = Database::get()->prepare(
-            'SELECT id, email, name, role, is_approved
+            'SELECT id, email, name, role, is_approved, auth_version
          FROM users
          WHERE id = :id'
         );
@@ -79,6 +79,89 @@ class UserModel
             'email' => $email,
             'id' => $id,
         ]);
+    }
+
+    public function updateRole(int $id, string $role): bool
+    {
+        if (!in_array($role, ['consumer', 'supplier', 'admin', 'superadmin'], true)) {
+            return false;
+        }
+
+        $database = Database::get();
+        $database->beginTransaction();
+
+        $superadmins = $database->query(
+            "SELECT id FROM users WHERE role = 'superadmin' FOR UPDATE"
+        )->fetchAll();
+        $stmt = $database->prepare('SELECT role FROM users WHERE id = :id FOR UPDATE');
+        $stmt->execute(['id' => $id]);
+        $user = $stmt->fetch();
+
+        if (
+            $user === false ||
+            ($user['role'] === 'superadmin' && $role !== 'superadmin' && count($superadmins) <= 1)
+        ) {
+            $database->commit();
+            return false;
+        }
+
+        if ($role === 'supplier' && $user['role'] !== 'supplier') {
+            $stmt = $database->prepare(
+                'UPDATE users SET role = :role, is_approved = 0 WHERE id = :id'
+            );
+        } elseif ($role !== 'supplier') {
+            $stmt = $database->prepare(
+                'UPDATE users SET role = :role, is_approved = 1 WHERE id = :id'
+            );
+        } else {
+            $stmt = $database->prepare('UPDATE users SET role = :role WHERE id = :id');
+        }
+
+        $stmt->execute(['role' => $role, 'id' => $id]);
+        $updated = $stmt->rowCount() > 0;
+        $database->commit();
+
+        return $updated;
+    }
+
+    public function resetPassword(int $id, string $password): bool
+    {
+        $stmt = Database::get()->prepare(
+            'UPDATE users
+             SET password_hash = :password_hash, auth_version = auth_version + 1
+             WHERE id = :id'
+        );
+        $stmt->execute([
+            'password_hash' => password_hash($password, PASSWORD_BCRYPT),
+            'id' => $id,
+        ]);
+
+        return $stmt->rowCount() > 0;
+    }
+
+    public function delete(int $id): bool
+    {
+        $database = Database::get();
+        $database->beginTransaction();
+
+        $superadmins = $database->query(
+            "SELECT id FROM users WHERE role = 'superadmin' FOR UPDATE"
+        )->fetchAll();
+        $stmt = $database->prepare('SELECT role FROM users WHERE id = :id FOR UPDATE');
+        $stmt->execute(['id' => $id]);
+        $user = $stmt->fetch();
+
+        if ($user === false || ($user['role'] === 'superadmin' && count($superadmins) <= 1)) {
+            $database->commit();
+            return false;
+        }
+
+        $stmt = $database->prepare('DELETE FROM users WHERE id = :id');
+        $stmt->execute(['id' => $id]);
+        $deleted = $stmt->rowCount() > 0;
+        $database->commit();
+
+        return $deleted;
     }
 
     public function setApproved(int $id, bool $approved): bool

@@ -11,6 +11,7 @@ Jednoduchá webová aplikace pro prohlížení nabídky potravin. FreshCart vzni
 - Registrace a přihlášení uživatelů
 - Registrace dodavatelů s následným schválením administrátorem
 - Administrace uživatelů a správa schválení dodavatelů
+- Superadmin: vytváření a odebírání účtů, změna rolí a reset hesel
 
 ## Požadavky
 
@@ -39,6 +40,8 @@ Jednoduchá webová aplikace pro prohlížení nabídky potravin. FreshCart vzni
 
 > **Upozornění:** `database/install.sql` před vytvořením tabulek maže stávající tabulky `products` a `users` ve vybrané databázi. Opětovný import proto odstraní jejich dosavadní obsah.
 
+Instalační skript vytvoří samostatné ukázkové účty administrátora a superadministrátora. Superadmin může spravovat všechny role, ale nelze odebrat poslední účet superadmina ani změnit vlastní roli. Odebrání uživatele odstraní také související objednávky a produkty. Reset hesla zneplatní jeho ostatní přihlášení.
+
 ### Spuštění na Ubuntu wsl
 
 Skript předpokládá, že jsou v Ubuntu/WSL již nainstalované Apache 2 a MariaDB a že jsou dostupné služby `apache2` a `mariadb`. Samotné balíčky neinstaluje; pouze spustí služby a naimportuje databázi.
@@ -56,6 +59,7 @@ Skript spustí Apache a MariaDB, vypíše adresy serverů a naimportuje `databas
 | Role | E-mail | Heslo |
 |---|---|---|
 | Administrátor | `admin@freshcart.test` | `admin123` |
+| Superadmin | `superadmin@freshcart.test` | `admin123` |
 | Dodavatel | `dodavatel@freshcart.test` | `dodavatel123` |
 | Konzument | `konzument@freshcart.test` | `konzument123` |
 
@@ -83,3 +87,4 @@ index.php   vstupní bod aplikace
 | Registrace | `?page=register` | Nepřihlášení |
 | Přihlášení | `?page=login` | Nepřihlášení |
 | Správa uživatelů | `?page=admin` | Administrátor |
+| Správa superadmina | `?page=superadmin` | Superadmin |

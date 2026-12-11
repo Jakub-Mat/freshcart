@@ -254,11 +254,19 @@
                             <?= $activePage === 'about' ? 'aria-current="page"' : '' ?>>O nás</a>
                     </li>
 
-                    <?php if ($currentUser && $currentUser['role'] === 'admin'): ?>
+                    <?php if ($currentUser && in_array($currentUser['role'], ['admin', 'superadmin'], true)): ?>
                         <li class="nav-item">
                             <a class="nav-link <?= in_array($activePage, ['admin', 'admin-user-edit'], true) ? $activeNavClasses : '' ?>"
                                 href="index.php?page=admin"
                                 <?= in_array($activePage, ['admin', 'admin-user-edit'], true) ? 'aria-current="page"' : '' ?>>Správa uživatelů</a>
+                        </li>
+                    <?php endif; ?>
+
+                    <?php if ($currentUser && $currentUser['role'] === 'superadmin'): ?>
+                        <li class="nav-item">
+                            <a class="nav-link <?= $activePage === 'superadmin' ? $activeNavClasses : '' ?>"
+                                href="index.php?page=superadmin"
+                                <?= $activePage === 'superadmin' ? 'aria-current="page"' : '' ?>>Superadmin</a>
                         </li>
                     <?php endif; ?>
 

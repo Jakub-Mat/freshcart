@@ -12,7 +12,7 @@ class AdminController
 {
     public function index(): void
     {
-        Auth::requireRole('admin');
+        Auth::requireRole('admin', 'superadmin');
 
         $userModel = new UserModel();
 
@@ -24,7 +24,7 @@ class AdminController
 
     public function approve(): void
     {
-        Auth::requireRole('admin');
+        Auth::requireRole('admin', 'superadmin');
 
         if ($_SERVER['REQUEST_METHOD'] == 'POST' && Csrf::verify($_POST['csrf'] ?? null)) {
             $id = filter_var($_POST['user_id'] ?? null, FILTER_VALIDATE_INT);
@@ -42,7 +42,7 @@ class AdminController
 
     public function editUser(): void
     {
-        Auth::requireRole('admin');
+        Auth::requireRole('admin', 'superadmin');
 
         $id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT);
 
@@ -54,6 +54,11 @@ class AdminController
         $user = $userModel->findById($id);
 
         if ($user === null) {
+            Router::redirect('admin');
+        }
+
+        if ($user['role'] === 'superadmin' && !Auth::hasRole('superadmin')) {
+            $_SESSION['flash'] = 'Nemáte oprávnění upravovat účet superadmina.';
             Router::redirect('admin');
         }
 

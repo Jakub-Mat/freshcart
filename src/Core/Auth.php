@@ -18,7 +18,8 @@ class Auth
         $_SESSION['user'] = [
             'id' => (int) $user['id'],
             'name' => $user['name'],
-            'role' => $user['role']
+            'role' => $user['role'],
+            'auth_version' => (int) ($user['auth_version'] ?? 0),
         ];
     }
 
@@ -31,7 +32,29 @@ class Auth
 
     public static function user(): ?array 
     {
-        return $_SESSION['user'] ?? null;
+        $sessionUser = $_SESSION['user'] ?? null;
+
+        if ($sessionUser === null) {
+            return null;
+        }
+
+        $user = (new UserModel())->findById((int) $sessionUser['id']);
+        if (
+            $user === null ||
+            (int) ($sessionUser['auth_version'] ?? 0) !== (int) $user['auth_version']
+        ) {
+            self::logout();
+            return null;
+        }
+
+        $_SESSION['user'] = [
+            'id' => (int) $user['id'],
+            'name' => $user['name'],
+            'role' => $user['role'],
+            'auth_version' => (int) $user['auth_version'],
+        ];
+
+        return $_SESSION['user'];
     }
     
     public static function check(): bool

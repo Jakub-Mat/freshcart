@@ -17,6 +17,7 @@ class View
             'consumer' => 'konzument',
             'supplier' => 'dodavatel',
             'admin' => 'administrátor',
+            'superadmin' => 'superadmin',
         ];
         $flash = $_SESSION['flash'] ?? null;
         unset($_SESSION['flash']);

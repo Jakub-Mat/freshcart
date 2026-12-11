@@ -18,8 +18,9 @@ CREATE TABLE users (
   email VARCHAR(190) NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
   name VARCHAR(100) NOT NULL,
-  role ENUM('consumer','supplier','admin') NOT NULL DEFAULT 'consumer',
+  role ENUM('consumer','supplier','admin','superadmin') NOT NULL DEFAULT 'consumer',
   is_approved TINYINT(1) NOT NULL DEFAULT 1,
+  auth_version INT UNSIGNED NOT NULL DEFAULT 0,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -61,6 +62,7 @@ CREATE TABLE order_items (
 INSERT INTO users (email, password_hash, name, role, is_approved) VALUES
 ('dodavatel@freshcart.test', '$2y$10$tduK6Vea1E.qo7kA5ORt7.HGRxpnHYb0QgxhC4FgjzR7tN78wHHc.', 'Farma Novák', 'supplier', 1),
 ('admin@freshcart.test', '$2y$10$zq7aGUO1DXpM8Cdk4DCFc.0OmCsrMP4gY3uxl3CHwJMBBSTdCRCdm', 'Administrátor', 'admin', 1),
+('superadmin@freshcart.test', '$2y$10$zq7aGUO1DXpM8Cdk4DCFc.0OmCsrMP4gY3uxl3CHwJMBBSTdCRCdm', 'Superadministrátor', 'superadmin', 1),
 ('konzument@freshcart.test', '$2y$10$kLtTzAc8gTmGa3zW8jMIHel9uVWDtTZmdlSt8TTiLj77M6X0bFGB6', 'Jan Konzument', 'consumer', 1);
 
 INSERT INTO products (supplier_id, name, description, price, unit) VALUES
